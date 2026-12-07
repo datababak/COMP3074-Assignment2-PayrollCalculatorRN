@@ -1,9 +1,21 @@
 
+import 'react-native-gesture-handler';
+
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, Button } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
-export default function App() {
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { NavigationContainer } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+
+import AboutScreen from './AboutScreen';
+
+// Create the drawer navigator
+const Drawer = createDrawerNavigator();
+
+// Main Payroll Calculator screen
+function MainScreen() {
 
   // Store user input
   const [hours, setHours] = useState('');
@@ -49,7 +61,7 @@ export default function App() {
       return;
     }
 
-    // Clear previous error
+    // Clear previous error message
     setError('');
 
     // Declare payroll variables
@@ -68,7 +80,7 @@ export default function App() {
     // Calculate total pay
     const total = regular + overtime;
 
-    // Calculate tax according to assignment formula
+    // Calculate tax according to the assignment formula
     const calculatedTax = regular * t;
 
     // Update React state
@@ -81,10 +93,10 @@ export default function App() {
   return (
     <View style={styles.container}>
 
-      {/* Screen Title */}
+      {/* Screen title */}
       <Text style={styles.title}>Payroll Calculator</Text>
 
-      {/* Hours Worked Input */}
+      {/* Hours worked */}
       <TextInput
         style={styles.input}
         placeholder="Hours Worked"
@@ -93,7 +105,7 @@ export default function App() {
         onChangeText={setHours}
       />
 
-      {/* Hourly Rate Input */}
+      {/* Hourly rate */}
       <TextInput
         style={styles.input}
         placeholder="Hourly Rate ($)"
@@ -102,7 +114,7 @@ export default function App() {
         onChangeText={setRate}
       />
 
-      {/* Tax Rate Input */}
+      {/* Tax rate */}
       <TextInput
         style={styles.input}
         placeholder="Tax Rate (e.g., 0.20)"
@@ -111,13 +123,13 @@ export default function App() {
         onChangeText={setTaxRate}
       />
 
-      {/* Calculate Button */}
+      {/* Calculate button */}
       <Button
         title="Calculate"
         onPress={calculatePay}
       />
 
-      {/* Payroll Results */}
+      {/* Payroll results */}
       <View style={styles.resultsContainer}>
 
         <Text style={styles.resultText}>
@@ -138,7 +150,7 @@ export default function App() {
 
       </View>
 
-      {/* Validation Error */}
+      {/* Validation error */}
       {error !== '' && (
         <Text style={styles.errorText}>{error}</Text>
       )}
@@ -156,7 +168,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     padding: 24,
-    paddingTop: 70,
+    paddingTop: 24,
   },
 
   title: {
@@ -198,3 +210,36 @@ const styles = StyleSheet.create({
   },
 
 });
+
+// Main application with drawer navigation
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer>
+
+        <Drawer.Navigator initialRouteName="Main">
+
+          <Drawer.Screen
+            name="Main"
+            component={MainScreen}
+            options={{
+              title: 'Payroll Calculator',
+              drawerLabel: 'Main',
+            }}
+          />
+
+          <Drawer.Screen
+            name="About"
+            component={AboutScreen}
+            options={{
+              title: 'About',
+              drawerLabel: 'About',
+            }}
+          />
+
+        </Drawer.Navigator>
+
+      </NavigationContainer>
+    </GestureHandlerRootView>
+  );
+}
