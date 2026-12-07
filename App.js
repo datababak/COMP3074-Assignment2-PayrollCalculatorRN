@@ -93,9 +93,6 @@ function MainScreen() {
   return (
     <View style={styles.container}>
 
-      {/* Screen title */}
-      <Text style={styles.title}>Payroll Calculator</Text>
-
       {/* Hours worked */}
       <TextInput
         style={styles.input}
@@ -171,11 +168,6 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
 
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 24,
-  },
 
   input: {
     borderWidth: 1,
